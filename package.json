@@ -1,0 +1,21 @@
+{
+  "name": "e-resume",
+  "version": "1.0.0",
+  "description": "Krishna Khowal - Engineering Leader & AI Architect",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "resume",
+    "portfolio",
+    "engineering",
+    "leadership"
+  ],
+  "author": "Krishna Khowal",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

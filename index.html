@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishna Khowal - Engineering Leader & AI Architect</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #0a0e27;
+      --secondary: #1a1f3a;
+      --accent: #00d4ff;
+      --accent-dark: #0099cc;
+      --text: #e8eaed;
+      --text-muted: #9ca3af;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(10, 14, 39, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), #00ff88);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+      animation: slideInDown 0.8s ease-out;
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: slideInUp 0.8s ease-out 0.2s both;
+    }
+
+    .cta {
+      display: inline-flex;
+      gap: 2rem;
+      animation: slideInUp 0.8s ease-out 0.4s both;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      border: 2px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary);
+    }
+
+    .section {
+      padding: 6rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      text-align: center;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .highlight-card {
+      background: rgba(26, 31, 58, 0.5);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      padding: 2rem;
+      border-radius: 8px;
+      transition: all 0.3s;
+      animation: fadeInUp 0.8s ease-out;
+      backdrop-filter: blur(10px);
+    }
+
+    .highlight-card:hover {
+      border-color: var(--accent);
+      background: rgba(26, 31, 58, 0.8);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+    }
+
+    .highlight-card h3 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .stat {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    .timeline-item {
+      margin-bottom: 3rem;
+      padding-left: 3rem;
+      position: relative;
+      animation: fadeInLeft 0.8s ease-out;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 12px;
+      width: 2px;
+      height: calc(100% + 1rem);
+      background: rgba(0, 212, 255, 0.2);
+    }
+
+    .timeline-item:last-child::after {
+      display: none;
+    }
+
+    .timeline-item h3 {
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item .date {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .expertise-tag {
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      padding: 1rem 1.5rem;
+      border-radius: 4px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .expertise-tag:hover {
+      background: rgba(0, 212, 255, 0.2);
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .contact-section {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      color: var(--accent);
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-2px);
+      color: #00ff88;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(0, 212, 255, 0.1);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        padding: 1.5rem 2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .section {
+        padding: 3rem 2rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Krishna Khowal</div>
+    <ul class="nav-links">
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Engineering Leader<br>AI & Backend Architect</h1>
+      <p>Driving scalable solutions, building high-performing teams, and architecting AI-integrated systems at scale</p>
+      <div class="cta">
+        <a href="#leadership" class="btn btn-primary">Explore Work</a>
+        <a href="#contact" class="btn">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="leadership">
+    <h2 class="section-title">Leadership & Impact</h2>
+    <div class="highlights">
+      <div class="highlight-card">
+        <h3>Engineering Manager</h3>
+        <div class="stat">7</div>
+        <p>Engineers led at Paylocity. Owned team delivery, mentorship, roadmap planning, and performance culture.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>Performance Wins</h3>
+        <div class="stat">79%</div>
+        <p>Reduction in customer issues through systematic problem analysis and focused engineering roadmaps.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>API Optimization</h3>
+        <div class="stat">95%</div>
+        <p>Response time improvement through deep systems work and cost optimization initiatives.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>System Integration</h3>
+        <div class="stat">3</div>
+        <p>Major platform integrations: Airbase-Paylocity sync, employee data platform, identity federation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="achievements">
+    <h2 class="section-title">Career Highlights</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Associate Engineering Manager</h3>
+        <div class="date">Jan 2026 - Present @ Paylocity</div>
+        <p>Leading team of 7, driving Agile delivery, managing engineering initiatives for platform reliability & developer productivity</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Senior Engineer - Systems Integration</h3>
+        <div class="date">Oct 2024 - Jan 2026 @ Airbase / Paylocity</div>
+        <p>Led Airbase-Paylocity integration, company mapping, and shared employee sync. Cross-team alignment on critical initiatives.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Senior Engineer - Backend & Compliance</h3>
+        <div class="date">Dec 2020 - Sep 2024 @ Springboard</div>
+        <p>Developed compliance systems for US data privacy, led Zendesk integration, achieved 95% API response time improvement</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Blockchain & Backend Pioneer</h3>
+        <div class="date">2017 - 2020</div>
+        <p>Early work on HyperLedger systems, full-stack development, scalability optimization across fintech & SaaS platforms</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="expertise">
+    <h2 class="section-title">AI & Technical Expertise</h2>
+    <div class="expertise-grid">
+      <div class="expertise-tag">Engineering Management</div>
+      <div class="expertise-tag">AI Architecture</div>
+      <div class="expertise-tag">Backend Systems</div>
+      <div class="expertise-tag">Platform Integration</div>
+      <div class="expertise-tag">Scalable Design</div>
+      <div class="expertise-tag">Team Leadership</div>
+      <div class="expertise-tag">Performance Optimization</div>
+      <div class="expertise-tag">Data Systems</div>
+      <div class="expertise-tag">Compliance & Security</div>
+      <div class="expertise-tag">Cross-team Alignment</div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <h2 class="section-title">Let's Connect</h2>
+    <p>Interested in discussing engineering leadership, AI systems, or scalable architecture?</p>
+    <div class="contact-links">
+      <a href="mailto:krishna.khowal@outlook.com" class="contact-link">✉️ Email</a>
+      <a href="https://www.linkedin.com/in/krishnakhowal" target="_blank" class="contact-link">🔗 LinkedIn</a>
+      <a href="tel:+918897824242" class="contact-link">📱 Phone</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Krishna Khowal. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Stagger animations on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    });
+
+    document.querySelectorAll('.highlight-card, .timeline-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
