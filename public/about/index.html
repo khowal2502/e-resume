@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About madverse</title>
+  <meta name="description" content="madverse is a space for technical experimental apps.">
+  <meta name="theme-color" content="#0f1f3d">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    .hero.page { padding: clamp(64px, 9vw, 112px) 0 clamp(72px, 10vw, 120px); }
+    .hero.page h1 { font-family: var(--display); font-weight: 400; font-size: clamp(52px, 9vw, 112px); line-height: 0.98; letter-spacing: -0.02em; margin: 24px 0 0; }
+    .hero.page h1 em { font-style: italic; color: var(--brass); }
+    .prose { max-width: 680px; margin: 0 auto; text-align: center; }
+    .prose p { text-wrap: balance; font-size: 20px; line-height: 1.8; color: var(--ink-soft); }
+    .prose p + p { margin-top: 24px; }
+    .prose strong { color: var(--ink); font-weight: 600; }
+    .person { max-width: 680px; margin: 72px auto 0; padding: 40px 32px; text-align: center; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; }
+    .person h2 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1.15; margin-top: 14px; }
+    .person p { margin: 14px 0 28px; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-mark" href="/">mad<em>verse</em></a>
+      <ul class="nav-site">
+        <li><a href="/#experiments">Experiments</a></li>
+        <li><a href="/about/" aria-current="page">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero page">
+      <div class="wrap">
+        <p class="eyebrow">About</p>
+        <h1>About <em>madverse</em></h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="prose reveal">
+          <p>madverse is a space for <strong>technical experimental apps</strong>: small builds made to find out what works.</p>
+          <p>Some are rough. Some ship. A few win. Only the ones worth showing get a page.</p>
+        </div>
+        <div class="person reveal">
+          <p class="eyebrow">The person behind it</p>
+          <h2>Krishna Khowal</h2>
+          <p>Engineering leader. Eleven years building backend platforms and the teams behind them.</p>
+          <a class="btn btn-solid" href="/about/krishna/">Meet Krishna</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; 2026 Krishna Khowal &middot; <a href="/about/krishna/">About Krishna</a></div>
+  </footer>
+
+  <script src="/assets/site.js"></script>
+</body>
+</html>

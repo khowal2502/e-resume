@@ -1,15 +1,6 @@
-name = "e-resume"
-type = "javascript"
-account_id = ""
-workers_dev = true
-route = ""
-zone_id = ""
+name = "madverse"
+compatibility_date = "2025-01-01"
 
-[env.production]
-name = "e-resume-prod"
-route = "krishnakhowal.dev/*"
-zone_id = ""
-
-[[routes]]
-pattern = "*"
-zone_name = ""
+[assets]
+directory = "./public"
+not_found_handling = "404-page"

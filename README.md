@@ -1,60 +1,38 @@
-# Krishna Khowal - E-Resume
+# madverse
 
-Elegant, animated personal website showcasing Engineering Leadership and AI expertise, deployed on Cloudflare Workers.
+A space for technical experimental apps. Plain static site, served by a Cloudflare Worker (static assets).
 
-## Local Development
+## Layout
 
-```bash
-# Install dependencies
-npm install
-
-# Run locally
-npm run dev
-
-# Visit: http://localhost:8787
+```
+public/
+  index.html              home (madverse)
+  404.html                not-found page
+  about/index.html        About madverse
+  about/krishna/          About Krishna (resume page)
+  assets/                 shared CSS, JS, favicon, photo
+  experiments/<slug>/     one folder per experiment (add as they ship)
 ```
 
-## Deployment
-
-### Option 1: Cloudflare Workers
+## Local preview
 
 ```bash
-# Install wrangler
-npm install -g wrangler
+python3 -m http.server 8000 --directory public
+# http://localhost:8000
+```
 
-# Authenticate
-wrangler login
+Or with Wrangler: `npm install && npm run dev` (http://localhost:8787).
 
-# Deploy
+## Deploy
+
+```bash
+npx wrangler login
 npm run deploy
 ```
 
-### Option 2: Static Hosting
+Map `madverse.win` to the `madverse` Worker in the Cloudflare dashboard.
 
-Simply serve `index.html` from any static host (GitHub Pages, Netlify, Vercel, etc.)
+## Add an experiment
 
-```bash
-# Python 3
-python3 -m http.server 8000
-
-# Node
-npx http-server
-
-# Visit: http://localhost:8000
-```
-
-## Features
-
-- **Minimalist Design** - Clean, elegant aesthetic with gradient theme
-- **Smooth Animations** - Fade-ins, slides, and staggered scroll effects
-- **Responsive** - Adapts to mobile, tablet, and desktop
-- **Fast** - Self-contained HTML/CSS/JS, no external dependencies
-- **Cloudflare Ready** - Deployable as a Worker with single-line fetch handler
-
-## Browser Support
-
-Modern browsers (Chrome, Firefox, Safari, Edge). Requires ES6+ support.
-
-## License
-
-MIT
+1. Create `public/experiments/<slug>/index.html`.
+2. Add a card for it in the `#experiments` section of `public/index.html` (replace the empty state).

@@ -1,8 +1,7 @@
 {
-  "name": "e-resume",
+  "name": "madverse",
   "version": "1.0.0",
-  "description": "Krishna Khowal - Engineering Leader & AI Architect",
-  "main": "src/index.js",
+  "description": "madverse — a space for technical experimental apps",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
