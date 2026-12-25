@@ -1,0 +1,6 @@
+{
+  "apps": [
+    { "slug": "charmer", "name": "Charmer", "url": "https://charmer.madverse.win", "color": "#7a4fa3", "glyph": "C" },
+    { "slug": "notes", "name": "Notes", "url": "https://notes.madverse.win", "color": "#2f6b57", "glyph": "N" }
+  ]
+}
